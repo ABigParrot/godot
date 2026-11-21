@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bcoveb2me1gde"]
+
+[ext_resource type="Script" uid="uid://bwkhe3cp7cqdb" path="res://weapon.gd" id="1_6a4xg"]
+
+[resource]
+script = ExtResource("1_6a4xg")
+mag_count = 15
+fire_rate = 7.0
+damage = 10.0
+metadata/_custom_type_script = "uid://bwkhe3cp7cqdb"

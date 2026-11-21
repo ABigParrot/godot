@@ -8,7 +8,7 @@
 background_mode = 1
 background_color = Color(0.9850399, 0.74755013, 1.540184e-06, 1)
 fog_enabled = true
-fog_light_color = Color(5.0055983e-06, 0.6696827, 0.7237173, 1)
+fog_light_color = Color(0, 0.7048625, 0.423494, 1)
 fog_light_energy = 1.2
 fog_density = 0.0
 fog_height = 4.0
