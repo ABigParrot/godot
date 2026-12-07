@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://3y5vjibro1je"]
+
+[ext_resource type="Script" uid="uid://covaqgrv7uq48" path="res://scenes/weapons/pistol.gd" id="1_b87hk"]
+[ext_resource type="Script" uid="uid://bwkhe3cp7cqdb" path="res://weapon.gd" id="2_ko3fc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ko3fc"]
+albedo_color = Color(0.8745098, 0.10980392, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dtygm"]
+material = SubResource("StandardMaterial3D_ko3fc")
+
+[sub_resource type="Resource" id="Resource_4jni1"]
+script = ExtResource("2_ko3fc")
+mag_count = 15
+is_empty = true
+fire_rate = 7.0
+damage = 20.0
+metadata/_custom_type_script = "uid://bwkhe3cp7cqdb"
+
+[node name="PistolHr" type="MeshInstance3D" unique_id=82544713]
+transform = Transform3D(8.63043, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_dtygm")
+script = ExtResource("1_b87hk")
+pistol_resource = SubResource("Resource_4jni1")

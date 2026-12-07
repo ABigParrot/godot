@@ -8,6 +8,18 @@ const sensitivity = 0.2
 
 var jump_count = 2
 
+var weapon_to_pickup : Node3D
+var weapon_to_drop : Node3D
+
+@onready var head = %Head
+@onready var camera = %Camera3D
+@onready var reach = %Reach
+@onready var hand = %Hand
+
+@onready var gun_a = preload("res://scenes/weapons/pistol.tscn")
+@onready var gun_a_hr = preload("res://scenes/weapons/pistol_hr.tscn")
+
+
 func _ready ():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	jump_count = 0
@@ -15,9 +27,9 @@ func _ready ():
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
 		rotation_degrees.y -= event.relative.x * sensitivity
-		%Head.rotation_degrees.x -= event.relative.y * sensitivity
-		%Head.rotation_degrees.x = clamp(
-			%Head.rotation_degrees.x,-70.0,70.0
+		head.rotation_degrees.x -= event.relative.y * sensitivity
+		head.rotation_degrees.x = clamp(
+			head.rotation_degrees.x,-70.0,70.0
 			)
 	if event.is_action_pressed("click"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -26,8 +38,14 @@ func _unhandled_input(event):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 
-func _physics_process(delta: float) -> void:
+func _process(delta):
 
+	
+	if Input.is_action_just_pressed("interact"):
+		pickup()
+		
+		
+func _physics_process(delta: float) -> void:
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -57,6 +75,30 @@ func _physics_process(delta: float) -> void:
 		shoot()
 		
 	move_and_slide()
+
+func pickup():
+	if reach.is_colliding():
+		if reach.get_collider().get_name() == "pistol":
+			print(reach.get_collider().get_name())
+			weapon_to_pickup = gun_a_hr.instantiate()
+			
+		else: weapon_to_pickup = null
+	else: weapon_to_pickup = null
+	
+	if hand.get_child(0) != null:
+		if hand.get_child(0).get_name() == "Pistol":
+			weapon_to_drop = gun_a.instantiate()
+	else: weapon_to_drop = null
+	
+	if weapon_to_pickup != null:
+			if hand.get_child(0) != null:
+				get_parent().add_child(weapon_to_drop)
+				weapon_to_drop.global_transform = hand.global_transform
+				weapon_to_drop.dropped = true
+				hand.get_child(0).queue_free()
+	else: print(weapon_to_pickup)
+		
+
 
 func shoot():
 	print("doot")
