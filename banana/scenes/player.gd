@@ -1,5 +1,4 @@
-extends CharacterBody3D
-
+class_name Player extends CharacterBody3D
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
@@ -8,16 +7,12 @@ const sensitivity = 0.2
 
 var jump_count = 2
 
-var weapon_to_pickup : Node3D
-var weapon_to_drop : Node3D
+var random_gun_sounds = ["PEW", "BANG", "POP", "DOOT"]
 
 @onready var head = %Head
 @onready var camera = %Camera3D
 @onready var reach = %Reach
 @onready var hand = %Hand
-
-@onready var gun_a = preload("res://scenes/weapons/pistol.tscn")
-@onready var gun_a_hr = preload("res://scenes/weapons/pistol_hr.tscn")
 
 
 func _ready ():
@@ -39,12 +34,9 @@ func _unhandled_input(event):
 	
 
 func _process(delta):
-
-	
 	if Input.is_action_just_pressed("interact"):
 		pickup()
-		
-		
+				
 func _physics_process(delta: float) -> void:
 	
 	# Add the gravity.
@@ -77,31 +69,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func pickup():
-	if reach.is_colliding():
-		if reach.get_collider().get_name() == "pistol":
-			print(reach.get_collider().get_name())
-			weapon_to_pickup = gun_a_hr.instantiate()
-			
-		else: weapon_to_pickup = null
-	else: weapon_to_pickup = null
-	
-	if hand.get_child(0) != null:
-		if hand.get_child(0).get_name() == "Pistol":
-			weapon_to_drop = gun_a.instantiate()
-	else: weapon_to_drop = null
-	
-	if weapon_to_pickup != null:
-			if hand.get_child(0) != null:
-				get_parent().add_child(weapon_to_drop)
-				weapon_to_drop.global_transform = hand.global_transform
-				weapon_to_drop.dropped = true
-				hand.get_child(0).queue_free()
-	else: print(weapon_to_pickup)
+	pass
 		
 
 
 func shoot():
-	print("doot")
+	print(random_gun_sounds[randi_range(0,3)])
 
 
 ### Extra Code ###
