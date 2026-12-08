@@ -11,8 +11,7 @@ var random_gun_sounds = ["PEW", "BANG", "POP", "DOOT"]
 
 @onready var head = %Head
 @onready var camera = %Camera3D
-@onready var reach = %Reach
-@onready var hand = %Hand
+
 
 
 func _ready ():

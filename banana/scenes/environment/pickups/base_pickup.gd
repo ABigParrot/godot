@@ -8,6 +8,7 @@ var start_y: float
 var time: float = 0.0
 
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	body_entered.connect(_on_pickup)
@@ -20,8 +21,8 @@ func _process(delta: float) -> void:
 	
 	rotate_y(deg_to_rad(rotation_speed) * delta)
 
-func _on_pickup(body: Node3D):
-	if not body is Player:
+func _on_pickup(body: Node3D) -> void:
+	if body != Player:
 		return
 		
 	if can_pickup(body):

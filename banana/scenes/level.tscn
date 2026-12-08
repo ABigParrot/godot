@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bxvy1gdhssbx4" path="res://scenes/player.tscn" id="1_2q6dc"]
 [ext_resource type="Material" uid="uid://cjj8u4asoipbm" path="res://materials/platform_material.tres" id="1_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://bx86hsjledmbl" path="res://scenes/environment/floating_platform.tscn" id="3_w8frs"]
-[ext_resource type="PackedScene" uid="uid://s4h5oq4t72r2" path="res://scenes/weapons/pistol.tscn" id="4_mx8sn"]
+[ext_resource type="PackedScene" uid="uid://com8l6rbar48q" path="res://scenes/environment/pickups/base_pickup.tscn" id="5_ppgk2"]
 
 [sub_resource type="Environment" id="Environment_hx2jy"]
 background_mode = 1
@@ -53,8 +53,6 @@ _data = {
 &"move": SubResource("Animation_mx8sn")
 }
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4jni1"]
-
 [node name="Level" type="Node3D" unique_id=1908332970]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=837769093]
@@ -103,14 +101,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.47863, 3.4917178, -24.88409
 libraries/ = SubResource("AnimationLibrary_ppgk2")
 autoplay = &"move"
 
-[node name="Pistol" parent="." unique_id=1817051262 instance=ExtResource("4_mx8sn")]
-transform = Transform3D(0.12046248, 0, 0, 0, 0.12046248, 0, 0, 0, 0.12046248, 0.09968066, 11.753809, -5.1476984)
-disable_mode = 0
-physics_material_override = SubResource("PhysicsMaterial_4jni1")
-
-[node name="CollisionShape3D" parent="Pistol" index="1" unique_id=53319498]
-disabled = false
+[node name="BasePickup" parent="." unique_id=1889281350 instance=ExtResource("5_ppgk2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8999999, 4.1000004, -6.4000006)
+float_height = 0.5
+float_speed = 2.0
 
 [editable path="Player"]
 [editable path="FloatingPlatform3"]
-[editable path="Pistol"]

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bxvy1gdhssbx4"]
 
 [ext_resource type="Script" uid="uid://dkcgxib0mqakb" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://dkipltqqkwc5n" path="res://scripts/init_weapon.gd" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://btraskoco1ed7" path="res://images/reticle2.png" id="3_qhqgy"]
+[ext_resource type="Resource" uid="uid://bcoveb2me1gde" path="res://resources/pistol.tres" id="3_qlg0r"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hx2jy"]
 
@@ -24,13 +26,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2028067, 0.50000006, 1.7)
 
-[node name="Reach" type="RayCast3D" parent="Head" unique_id=884449423]
-unique_name_in_owner = true
-transform = Transform3D(1.9106855e-15, 1.3091561e-07, 1, 1, -1.3091561e-07, 0, 4.371139e-08, 2.995, -4.371139e-08, 0, 0, 0)
-
-[node name="Hand" type="Node3D" parent="Head" unique_id=1933938468]
+[node name="WeaponRig" type="Node3D" parent="Head" unique_id=1933938468]
 unique_name_in_owner = true
 transform = Transform3D(2.09, 0, 0, 0, 2.09, 0, 0, 0, 2.09, 0.68482804, -0.352745, -0.5807129)
+
+[node name="Weapon" type="Node3D" parent="Head/WeaponRig" unique_id=1328131882]
+script = ExtResource("2_dqkch")
+WEAPON_TYPE = ExtResource("3_qlg0r")
 
 [node name="Reticle" type="TextureRect" parent="." unique_id=1875196486]
 anchors_preset = 8

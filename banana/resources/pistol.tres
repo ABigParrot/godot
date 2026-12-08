@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bcoveb2me1gde"]
 
-[ext_resource type="Script" uid="uid://bwkhe3cp7cqdb" path="res://weapon.gd" id="1_6a4xg"]
+[ext_resource type="Script" uid="uid://bstdrfkmgq2bx" path="res://scripts/weapon.gd" id="1_6a4xg"]
+[ext_resource type="ArrayMesh" uid="uid://cyqkrokyf21xf" path="res://scenes/weapons/pistol/Pistol by Zsky - 3To2e7sKmO.glb" id="1_jk5il"]
 
 [resource]
 script = ExtResource("1_6a4xg")
-mag_count = 15
-fire_rate = 7.0
+mesh = ExtResource("1_jk5il")
+mag_count = 13
+fire_rate = 0.1
 damage = 10.0
-metadata/_custom_type_script = "uid://bwkhe3cp7cqdb"
+metadata/_custom_type_script = "uid://bstdrfkmgq2bx"
