@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://b04neswia03uq"]
+
+[ext_resource type="ArrayMesh" uid="uid://cfgi7uehm1snx" path="res://resources/carrot_50/Carrot by Kenney - 59muuwqSsq.glb" id="1_meqen"]
+[ext_resource type="Script" uid="uid://bstdrfkmgq2bx" path="res://scripts/weapon.gd" id="1_mjtgq"]
+
+[resource]
+script = ExtResource("1_mjtgq")
+posiiton = Vector3(0, 0, -0.25)
+rotation = Vector3(90, 0, 0)
+mesh = ExtResource("1_meqen")
+metadata/_custom_type_script = "uid://bstdrfkmgq2bx"

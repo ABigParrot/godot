@@ -3,13 +3,13 @@
 importer="ArrayMesh"
 importer_version=1
 type="ArrayMesh"
-uid="uid://cyqkrokyf21xf"
-path="res://.godot/imported/Pistol by Zsky - 3To2e7sKmO.glb-64b54631a26901e4445ad5903b772d70.res"
+uid="uid://cfgi7uehm1snx"
+path="res://.godot/imported/Carrot by Kenney - 59muuwqSsq.glb-1823a70fa77a219a73c9590e888ee6dd.res"
 
 [deps]
 
-source_file="res://scenes/weapons/pistol/Pistol by Zsky - 3To2e7sKmO.glb"
-dest_files=["res://.godot/imported/Pistol by Zsky - 3To2e7sKmO.glb-64b54631a26901e4445ad5903b772d70.res"]
+source_file="res://resources/carrot_50/Carrot by Kenney - 59muuwqSsq.glb"
+dest_files=["res://.godot/imported/Carrot by Kenney - 59muuwqSsq.glb-1823a70fa77a219a73c9590e888ee6dd.res"]
 
 [params]
 
@@ -19,7 +19,7 @@ nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
-nodes/root_scale=0.1
+nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true

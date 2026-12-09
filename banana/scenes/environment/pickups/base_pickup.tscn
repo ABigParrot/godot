@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://com8l6rbar48q"]
 
 [ext_resource type="Script" uid="uid://cht030bmcauoj" path="res://scenes/environment/pickups/base_pickup.gd" id="1_2r3l6"]
+[ext_resource type="ArrayMesh" uid="uid://ckrwtdst5f2sh" path="res://scenes/environment/pickups/Banana by Poly by Google - ahOO6wz8sV0.glb" id="2_iptl2"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_hx2jy"]
 radius = 2.0
-
-[sub_resource type="BoxMesh" id="BoxMesh_2r3l6"]
 
 [node name="BasePickup" type="Area3D" unique_id=1889281350]
 collision_layer = 0
@@ -16,4 +15,4 @@ script = ExtResource("1_2r3l6")
 shape = SubResource("SphereShape3D_hx2jy")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=832718901]
-mesh = SubResource("BoxMesh_2r3l6")
+mesh = ExtResource("2_iptl2")

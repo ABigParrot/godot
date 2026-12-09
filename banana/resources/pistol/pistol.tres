@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bcoveb2me1gde"]
 
 [ext_resource type="Script" uid="uid://bstdrfkmgq2bx" path="res://scripts/weapon.gd" id="1_6a4xg"]
-[ext_resource type="ArrayMesh" uid="uid://cyqkrokyf21xf" path="res://scenes/weapons/pistol/Pistol by Zsky - 3To2e7sKmO.glb" id="1_jk5il"]
+[ext_resource type="ArrayMesh" uid="uid://cyqkrokyf21xf" path="res://resources/pistol/Pistol by Zsky - 3To2e7sKmO.glb" id="1_jk5il"]
 
 [resource]
 script = ExtResource("1_6a4xg")

@@ -23,6 +23,7 @@ func _process(delta: float) -> void:
 
 func _on_pickup(body: Node3D) -> void:
 	if body != Player:
+		print("You're a real player, aren't you?")
 		return
 		
 	if can_pickup(body):
