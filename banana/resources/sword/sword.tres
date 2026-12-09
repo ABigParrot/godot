@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_2qtb4")
+rotation = Vector3(0, 1.5707964, 0)
 mesh = ExtResource("1_ewt48")
 mag_count = 999
 fire_rate = 2.0

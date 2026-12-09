@@ -5,7 +5,8 @@ extends Node3D
 @export var WEAPON_TYPE: Weapon:
 	set(value):
 		WEAPON_TYPE = value
-		load_weapon()
+		if is_node_ready():
+			load_weapon()
 		
 @onready var weapon_mesh : MeshInstance3D = %WeaponMesh
 @onready var weapon_shadow : MeshInstance3D = %WeaponShadow

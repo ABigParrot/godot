@@ -7,12 +7,13 @@
 [sub_resource type="TextMesh" id="TextMesh_dti5m"]
 
 [node name="Weapon" type="Node3D" unique_id=489552846]
+transform = Transform3D(0.9996242, 0, 0.027412133, 0, 1, 0, -0.027412133, 0, 0.9996242, 0, 0, 0)
 script = ExtResource("1_8meft")
 WEAPON_TYPE = ExtResource("2_7bv3w")
 
 [node name="WeaponMesh" type="MeshInstance3D" parent="." unique_id=1437283027]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1232999e-09, 0, 4.09628e-08)
 mesh = ExtResource("3_7bv3w")
 
 [node name="WeaponShadow" type="MeshInstance3D" parent="." unique_id=1357591820]
