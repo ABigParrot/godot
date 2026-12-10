@@ -1,7 +1,8 @@
-@tool
+@tool 
 
 extends Node3D
 
+#@export var WEAPON_MANAGER : WeaponManager
 @export var WEAPON_TYPE: Weapon:
 	set(value):
 		WEAPON_TYPE = value
@@ -12,7 +13,7 @@ extends Node3D
 @onready var weapon_shadow : MeshInstance3D = %WeaponShadow
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:	
+func _ready() -> void:
 	load_weapon()
 
 func load_weapon() -> void:

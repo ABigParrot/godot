@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dkcgxib0mqakb" path="res://scenes/player.gd" id="1_3vyb7"]
 [ext_resource type="PackedScene" uid="uid://dca6qjdj1a5mw" path="res://scenes/weapons/weapon.tscn" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://750oral18j6j" path="res://scenes/weapon_manager.gd" id="2_qlg0r"]
 [ext_resource type="Resource" uid="uid://cfp77106w2bdl" path="res://resources/sword/sword.tres" id="3_dqkch"]
 [ext_resource type="Texture2D" uid="uid://btraskoco1ed7" path="res://images/reticle2.png" id="3_qhqgy"]
 
@@ -27,9 +28,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2028067, 0.50000006, 1.7)
 
-[node name="WeaponRig" type="Node3D" parent="Head" unique_id=1933938468]
-unique_name_in_owner = true
+[node name="WeaponRig" type="Node3D" parent="Head" unique_id=1933938468 node_paths=PackedStringArray("player")]
 transform = Transform3D(2.09, 0, 0, 0, 2.09, 0, 0, 0, 2.09, 0.68482804, -0.352745, -0.5807129)
+script = ExtResource("2_qlg0r")
+player = NodePath("../..")
 
 [node name="Weapon" parent="Head/WeaponRig" unique_id=489552846 instance=ExtResource("2_qhqgy")]
 transform = Transform3D(0.999624, 0, 0.027412117, 0, 0.9999996, 0, -0.027412128, 0, 0.9996236, 0, 0, 0)

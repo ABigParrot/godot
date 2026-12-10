@@ -9,6 +9,13 @@ var jump_count = 2
 
 var random_gun_sounds = ["PEW", "BANG", "POP", "DOOT"]
 
+var weapon_array = ["weap 1", "weap 2", "weap 3", ""]
+var weapon_capacity : int
+var weapon_index : int
+var current_weapon
+
+
+@onready var weapon_rig = %WeaponRig
 @onready var head = %Head
 @onready var camera = %Camera3D
 
@@ -17,6 +24,7 @@ var random_gun_sounds = ["PEW", "BANG", "POP", "DOOT"]
 func _ready ():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	jump_count = 0
+	weapon_index = 0
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -31,11 +39,15 @@ func _unhandled_input(event):
 	if event.is_action_pressed("escape"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
+	if event.is_action_pressed("next_weapon"):
+		print("Tab")
+		switch_weapon()
+
 
 func _process(delta):
 	if Input.is_action_just_pressed("interact"):
 		pickup()
-				
+	
 func _physics_process(delta: float) -> void:
 	
 	# Add the gravity.
@@ -75,6 +87,17 @@ func pickup():
 func shoot():
 	print(random_gun_sounds[randi_range(0,3)])
 
+func switch_weapon():
+	print("switch_weapon")
+	if weapon_index == 0:
+		weapon_index = 1
+		weapon_rig.yahtzee()
+		return weapon_index
+		
+	elif weapon_index == 1:
+		weapon_index = 0
+		weapon_rig.yahtzee()
+		return weapon_index
 
 ### Extra Code ###
 #
