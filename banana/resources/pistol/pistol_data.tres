@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dpvv6fedeobsl"]
+
+[ext_resource type="Script" uid="uid://bjcrgcm4gj5ht" path="res://scripts/weapon_data.gd" id="1_78uxf"]
+[ext_resource type="Resource" uid="uid://bcoveb2me1gde" path="res://resources/pistol/pistol.tres" id="2_u2j2p"]
+
+[resource]
+script = ExtResource("1_78uxf")
+weapon = ExtResource("2_u2j2p")
+unlocked = true
+ammo = 20
+metadata/_custom_type_script = "uid://bjcrgcm4gj5ht"
